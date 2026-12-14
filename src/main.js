@@ -106,6 +106,7 @@ const M = {
   cream: std(0xeae3d6, 0.95, 0, { map: fab }),
   navy: std(0x34405a, 0.95, 0, { map: fab }),
   rug: std(0xffffff, 1, 0, { map: T.rug() }),
+  mattressPrint: std(0xffffff, 0.95, 0, { map: T.print() }),
   metalDark: std(0x26282b, 0.45, 0.6),
   metalLight: std(0xb9bcbf, 0.35, 0.8),
   alu: std(0x3b3e42, 0.45, 0.55),
@@ -509,14 +510,18 @@ const inner = (c, t, dir) => c + dir * (t / 2) / S; // wall face pixel
 }
 // --- Dining + lobby
 {
-  place(F.diningTable(1.8, 0.95), 760, 505, 'S', { solid: true });
+  // table in the middle of the dining area, near the fridge
+  const tx = 625, ty = 578;
+  place(F.diningTable(1.8, 0.95), tx, ty, 'S', { solid: true });
   for (const dx of [-0.45, 0.45]) {
-    place(F.diningChair(), 760 + m2px(dx), 505 - m2px(0.62), 'S');
-    place(F.diningChair(), 760 + m2px(dx), 505 + m2px(0.62), 'N');
+    place(F.diningChair(), tx + m2px(dx), ty - m2px(0.62), 'S');
+    place(F.diningChair(), tx + m2px(dx), ty + m2px(0.62), 'N');
   }
-  place(F.diningChair(), 760 - m2px(1.1), 505, 'E');
-  place(F.diningChair(), 760 + m2px(1.1), 505, 'W');
-  place(F.pendant(H - 1.75, H), 760, 505);
+  place(F.diningChair(), tx - m2px(1.1), ty, 'E');
+  place(F.diningChair(), tx + m2px(1.1), ty, 'W');
+  place(F.pendant(H - 1.75, H), tx, ty);
+  // deewan against the bedroom 1 wall
+  place(F.deewan(1.9, 0.85), 762, inner(405, EXT, 1) + m2px(0.44), 'S', { solid: true });
   place(F.fridge(), 528, inner(773, INT, -1) - m2px(0.37), 'N', { solid: true });
   place(F.vanity({ w: 0.8 }), 530, inner(325, INT, 1) + m2px(0.23), 'S', { solid: true });
   place(F.plant({ h: 1.0, potR: 0.16, potH: 0.4, potM: M.potDark, n: 14, seed: 5 }), 850, 668, 'S');
@@ -677,7 +682,7 @@ for (const r of ROOMS) {
   let { cx, cz } = r;
   if (r.id === 'balcony') cx = X(936);
   if (r.id === 'living') cz = Z(520);
-  if (r.id === 'dining') { cx = X(700); cz = Z(615); }
+  if (r.id === 'dining') { cx = X(790); cz = Z(612); }
   if (r.id === 'mbed') { cx = X(300); cz = Z(760); }
   if (r.id === 'bed1') { cx = X(740); cz = Z(255); }
   if (r.id === 'bed2') { cx = X(300); cz = Z(320); }

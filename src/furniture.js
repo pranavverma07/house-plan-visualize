@@ -241,6 +241,34 @@ export function pendant(drop = 1.2, H = CEIL) {
   return g;
 }
 
+// low day-bed with bolsters and back cushions, back against a wall
+export function deewan(w = 1.9, d = 0.85) {
+  const g = G();
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const leg = Cy(g, 0.035, 0.025, 0.14, M.teak, sx * (w / 2 - 0.07), 0, sz * (d / 2 - 0.07), 12);
+    Cy(g, 0.04, 0.04, 0.02, M.brass, leg.position.x, 0.12, leg.position.z, 12);
+  }
+  B(g, w, 0.16, d, M.teak, 0, 0.14, 0, 0.015);
+  B(g, w - 0.04, 0.14, d - 0.04, M.mattressPrint, 0, 0.3, 0, 0.05);
+  // cylindrical bolsters at each end
+  for (const sx of [-1, 1]) {
+    const bol = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, d - 0.12, 28), M.mustard);
+    bol.rotation.x = Math.PI / 2; bol.position.set(sx * (w / 2 - 0.16), 0.56, 0.02); g.add(bol);
+    for (const sz of [-1, 1]) {
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.012, 24), M.brass);
+      cap.rotation.x = Math.PI / 2; cap.position.set(sx * (w / 2 - 0.16), 0.56, 0.02 + sz * ((d - 0.12) / 2 + 0.004)); g.add(cap);
+    }
+  }
+  // back cushions resting against the wall
+  const cols = [M.terracotta, M.teal, M.terracotta];
+  for (let i = 0; i < 3; i++) {
+    const c = B(g, 0.44, 0.42, 0.14, cols[i], (i - 1) * 0.46, 0.42, -d / 2 + 0.12, 0.06);
+    c.rotation.x = -0.18;
+  }
+  const t = B(g, 0.5, 0.03, d - 0.02, M.cream, w / 2 - 0.55, 0.44, 0, 0.012);
+  return g;
+}
+
 // ---------------------------------------------------------------- study / dresser
 export function desk(w = 1.0, d = 0.55) {
   const g = G();

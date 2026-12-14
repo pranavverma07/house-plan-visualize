@@ -287,3 +287,18 @@ export function screenTex() {
   g.beginPath(); g.moveTo(0, h); g.lineTo(0, h * 0.72); g.lineTo(w * 0.25, h * 0.55); g.lineTo(w * 0.45, h * 0.7); g.lineTo(w * 0.7, h * 0.5); g.lineTo(w, h * 0.68); g.lineTo(w, h); g.fill();
   return tex(c);
 }
+
+// block-print style fabric for the deewan mattress
+export function print() {
+  const s = 256, c = canvas(s), g = c.getContext('2d');
+  g.fillStyle = '#e9dcc4'; g.fillRect(0, 0, s, s);
+  g.fillStyle = '#b4573a';
+  for (let y = 16; y < s; y += 32) for (let x = 16; x < s; x += 32) {
+    const o = (y / 32) % 2 ? 16 : 0;
+    g.beginPath(); g.arc((x + o) % s, y, 6, 0, Math.PI * 2); g.fill();
+  }
+  g.fillStyle = '#2f5d62';
+  for (let y = 0; y < s; y += 32) for (let x = 0; x < s; x += 32) { g.save(); g.translate(x + 16, y); g.rotate(Math.PI / 4); g.fillRect(-3, -3, 6, 6); g.restore(); }
+  g.strokeStyle = '#8f3f2a'; g.lineWidth = 6; g.strokeRect(3, 3, s - 6, s - 6);
+  return tex(c, { rep: [2, 1] });
+}
