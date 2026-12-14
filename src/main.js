@@ -107,6 +107,13 @@ const M = {
   navy: std(0x34405a, 0.95, 0, { map: fab }),
   rug: std(0xffffff, 1, 0, { map: T.rug() }),
   mattressPrint: std(0xffffff, 0.95, 0, { map: T.print() }),
+  jaali: std(0xffffff, 0.6, 0, { map: T.jaali(), alphaTest: 0.5, side: THREE.DoubleSide }),
+  rangoli: std(0xffffff, 0.9, 0, { map: T.rangoli(), transparent: true, alphaTest: 0.05 }),
+  redCloth: std(0xa3201c, 0.9, 0, { map: fab }),
+  marigold: std(0xf2a312, 0.8),
+  marigoldRed: std(0xe0611a, 0.8),
+  coconut: std(0x6b4a2b, 0.9),
+  flame: std(0xffb347, 0.5, 0, { emissive: 0xff9a2e, emissiveIntensity: 3 }),
   metalDark: std(0x26282b, 0.45, 0.6),
   metalLight: std(0xb9bcbf, 0.35, 0.8),
   alu: std(0x3b3e42, 0.45, 0.55),
@@ -523,7 +530,8 @@ const inner = (c, t, dir) => c + dir * (t / 2) / S; // wall face pixel
   place(F.pendant(H - 1.75, H), tx, ty);
   // deewan against the bedroom 1 wall
   place(F.deewan(1.9, 0.85), 762, inner(405, EXT, 1) + m2px(0.44), 'S', { solid: true });
-  place(F.fridge(), 528, inner(773, INT, -1) - m2px(0.37), 'N', { solid: true });
+  // pooja room in the corner by the master toilet, doors facing east towards the balcony
+  place(F.pooja(), inner(483, INT, 1) + m2px(0.47), inner(773, INT, -1) - m2px(0.52), 'E', { solid: true });
   place(F.vanity({ w: 0.8 }), 530, inner(325, INT, 1) + m2px(0.23), 'S', { solid: true });
   place(F.plant({ h: 1.0, potR: 0.16, potH: 0.4, potM: M.potDark, n: 14, seed: 5 }), 850, 668, 'S');
   place(F.artFrame(T.art(11, ['#26343a', '#c9a15a', '#e3ddd2', '#8f5e45']), 1.0, 0.7), 760, inner(405, EXT, 1), 'S', { y: 1.35 });
@@ -543,18 +551,22 @@ const inner = (c, t, dir) => c + dir * (t / 2) / S; // wall face pixel
   const d = m2px(0.6);
   const eLen = (sFace - d - nFace) * S;
   place(F.counter(eLen), eFace - d / 2, nFace + (sFace - d - nFace) / 2, 'W', { solid: true });
-  const sLen = (eFace - wFace) * S;
-  place(F.counter(sLen), wFace + (eFace - wFace) / 2, sFace - d / 2, 'N', { solid: true });
-  place(F.sink(), 790, sFace - d / 2, 'N');
+  // fridge at the west end of the south wall, front facing north towards the balcony
+  place(F.fridge(), wFace + m2px(0.39), sFace - m2px(0.37), 'N', { solid: true });
+  const cStart = wFace + m2px(0.8);
+  const sLen = (eFace - cStart) * S;
+  place(F.counter(sLen), cStart + (eFace - cStart) / 2, sFace - d / 2, 'N', { solid: true });
+  place(F.sink(), 845, sFace - d / 2, 'N');
   place(F.hob(), eFace - d / 2, 745, 'W');
   place(F.chimney(H), eFace - m2px(0.25), 745, 'W');
-  place(F.upperCabinets(sLen - 0.05), wFace + (eFace - wFace) / 2, sFace - m2px(0.175), 'N');
+  place(F.upperCabinets(sLen - 0.05), cStart + (eFace - cStart) / 2, sFace - m2px(0.175), 'N');
+  place(F.upperCabinets(0.76, { h: 0.5, y: 2.0 }), wFace + m2px(0.39), sFace - m2px(0.175), 'N');
   const upLen = (sFace - 862) * S - 0.6;
   place(F.upperCabinets(upLen), eFace - m2px(0.175), 862 + m2px(upLen / 2), 'W');
   place(F.upperCabinets((745 - nFace) * S - 0.45), eFace - m2px(0.175), nFace + (745 - nFace - m2px(0.45)) / 2, 'W');
   place(F.plantSmall(), 913, 893, 'S', { y: 0.9 });
   const jar = new THREE.Group(); F.Cy(jar, 0.06, 0.06, 0.2, M.glass, 0, 0, 0); F.Cy(jar, 0.05, 0.05, 0.08, M.walnut, 0.14, 0, 0);
-  place(jar, 760, sFace - m2px(0.45), 'S', { y: 0.9 });
+  place(jar, 805, sFace - m2px(0.45), 'S', { y: 0.9 });
 }
 // --- Master bedroom
 {
@@ -691,6 +703,10 @@ for (const r of ROOMS) {
   o.position.set(cx, 0.05, cz);
   labelGroup.add(o);
   r.label = el;
+}
+{
+  const el = document.createElement('div'); el.className = 'lbl small'; el.textContent = 'Pooja';
+  const o = new CSS2DObject(el); o.position.set(X(522), 0.05, Z(735)); labelGroup.add(o);
 }
 for (const [a, b, c, d] of SHAFTS) {
   const el = document.createElement('div'); el.className = 'lbl small'; el.textContent = 'PHE shaft';

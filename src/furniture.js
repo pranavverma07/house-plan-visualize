@@ -269,6 +269,84 @@ export function deewan(w = 1.9, d = 0.85) {
   return g;
 }
 
+// small pooja room: wooden enclosure, jaali doors opening at the front (+z)
+export function pooja({ w = 1.0, d = 0.9, h = 2.25 } = {}) {
+  const g = G();
+  const wood = M.teak, jm = M.jaali;
+  B(g, w, 0.1, d, M.marble, 0, 0, 0, 0.01);                          // raised marble floor
+  B(g, w, h, 0.04, wood, 0, 0, -d / 2 + 0.02);                        // back
+  for (const sx of [-1, 1]) B(g, 0.04, h, d, wood, sx * (w / 2 - 0.02), 0, 0); // sides
+  for (const sx of [-1, 1]) B(g, 0.07, h, 0.07, wood, sx * (w / 2 - 0.035), 0, d / 2 - 0.02, 0.01); // door posts
+  B(g, w, 0.2, 0.07, wood, 0, h - 0.2, d / 2 - 0.02);                 // lintel
+  B(g, w + 0.1, 0.08, d + 0.1, wood, 0, h, 0, 0.01);                  // roof + cornice
+  B(g, w + 0.16, 0.03, d + 0.16, M.brass, 0, h + 0.08, 0, 0.01);
+  // little shikhara-style top
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.0, 0.32, 0.38, 4, 1), wood);
+  top.rotation.y = Math.PI / 4; top.position.y = h + 0.11 + 0.19; g.add(top);
+  const kal = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 10), M.brass); kal.position.y = h + 0.53; g.add(kal);
+  Cy(g, 0.012, 0.012, 0.12, M.brass, 0, h + 0.56, 0, 8);
+  // brass bells on the lintel
+  for (const sx of [-0.25, 0.25]) {
+    const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.045, 0.07, 16), M.brass);
+    bell.position.set(sx, h - 0.25, d / 2 + 0.02); g.add(bell);
+  }
+  // jaali doors, opened outwards
+  const lw = (w - 0.14) / 2, lh = h - 0.2 - 0.12;
+  for (const side of [-1, 1]) {
+    const piv = G();
+    piv.position.set(side * (w / 2 - 0.07), 0.11, d / 2 + 0.02);
+    piv.rotation.y = side * 1.15;
+    const dir = -side;
+    for (const [x, y, ww, hh] of [[lw / 2, 0, lw, 0.06], [lw / 2, lh - 0.06, lw, 0.06], [0.03, 0, 0.06, lh], [lw - 0.03, 0, 0.06, lh], [lw / 2, lh * 0.45, lw, 0.05]]) {
+      B(piv, ww, hh, 0.035, wood, dir * x, y, 0);
+    }
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(lw - 0.1, lh - 0.12), jm);
+    panel.position.set(dir * lw / 2, lh / 2, 0); piv.add(panel);
+    B(piv, 0.02, 0.1, 0.03, M.brass, dir * (lw - 0.07), lh * 0.5, 0.03, 0.006);
+    g.add(piv);
+  }
+  // altar inside
+  B(g, w - 0.1, 0.62, 0.42, M.marble, 0, 0.1, -d / 2 + 0.25, 0.008);
+  B(g, w - 0.34, 0.2, 0.2, M.marble, 0, 0.72, -d / 2 + 0.14, 0.008);
+  B(g, w - 0.12, 0.012, 0.3, M.redCloth, 0, 0.72, -d / 2 + 0.3);
+  // brass kalash in the middle
+  const k = new THREE.Mesh(new THREE.SphereGeometry(0.07, 20, 12), M.brass); k.position.set(0, 0.99, -d / 2 + 0.14); g.add(k);
+  Cy(g, 0.03, 0.04, 0.05, M.brass, 0, 1.04, -d / 2 + 0.14, 16);
+  for (let i = 0; i < 5; i++) {
+    const lf = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), M.leaf);
+    lf.scale.set(0.5, 0.3, 1.4); lf.position.set(Math.cos(i * 1.26) * 0.04, 1.1, -d / 2 + 0.14 + Math.sin(i * 1.26) * 0.04);
+    lf.rotation.y = i * 1.26; g.add(lf);
+  }
+  const coco = new THREE.Mesh(new THREE.SphereGeometry(0.05, 14, 10), M.coconut); coco.position.set(0, 1.14, -d / 2 + 0.14); g.add(coco);
+  // oil lamps (diyas) with flames
+  for (const sx of [-0.3, 0.3]) {
+    Cy(g, 0.04, 0.05, 0.03, M.brass, sx, 0.732, -d / 2 + 0.36, 16);
+    Cy(g, 0.012, 0.016, 0.16, M.brass, sx, 0.762, -d / 2 + 0.36, 10);
+    Cy(g, 0.05, 0.02, 0.03, M.brass, sx, 0.92, -d / 2 + 0.36, 16);
+    const fl = new THREE.Mesh(new THREE.ConeGeometry(0.012, 0.045, 10), M.flame);
+    fl.position.set(sx, 0.975, -d / 2 + 0.36); fl.userData.ns = true; g.add(fl);
+  }
+  // flowers on the altar
+  for (let i = 0; i < 14; i++) {
+    const f = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), i % 3 ? M.marigold : M.marigoldRed);
+    f.position.set(-0.32 + i * 0.05, 0.745, -d / 2 + 0.46); g.add(f);
+  }
+  // marigold toran across the door
+  for (let i = 0; i <= 22; i++) {
+    const t = i / 22, x = -w / 2 + 0.06 + t * (w - 0.12);
+    const y = h - 0.22 - Math.sin(t * Math.PI) * 0.12;
+    const f = new THREE.Mesh(new THREE.SphereGeometry(0.024, 8, 6), i % 4 === 0 ? M.leaf : i % 2 ? M.marigold : M.marigoldRed);
+    f.position.set(x, y, d / 2 + 0.05); g.add(f);
+  }
+  // warm glow inside
+  const glow = new THREE.PointLight(0xffb36b, 0.9, 2.2, 1.8);
+  glow.position.set(0, 1.3, 0); g.add(glow);
+  // rangoli on the floor in front of the doors
+  const r = new THREE.Mesh(new THREE.CircleGeometry(0.34, 48), M.rangoli);
+  r.rotation.x = -Math.PI / 2; r.position.set(0, 0.004, d / 2 + 0.48); r.userData.ns = true; g.add(r);
+  return g;
+}
+
 // ---------------------------------------------------------------- study / dresser
 export function desk(w = 1.0, d = 0.55) {
   const g = G();

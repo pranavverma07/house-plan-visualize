@@ -302,3 +302,43 @@ export function print() {
   g.strokeStyle = '#8f3f2a'; g.lineWidth = 6; g.strokeRect(3, 3, s - 6, s - 6);
   return tex(c, { rep: [2, 1] });
 }
+
+// carved wooden lattice (jaali) with see-through holes
+export function jaali() {
+  const s = 256, c = canvas(s), g = c.getContext('2d');
+  g.fillStyle = '#7a4a26'; g.fillRect(0, 0, s, s);
+  for (let i = 0; i < 1200; i++) { g.fillStyle = `rgba(40,20,8,${Math.random() * 0.12})`; g.fillRect(Math.random() * s, Math.random() * s, 2, 6); }
+  g.globalCompositeOperation = 'destination-out';
+  const n = 4, cell = s / n;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const cx = i * cell + cell / 2, cy = j * cell + cell / 2;
+    for (let k = 0; k < 4; k++) {           // four petals
+      const a = (k * Math.PI) / 2 + Math.PI / 4;
+      g.beginPath(); g.ellipse(cx + Math.cos(a) * cell * 0.22, cy + Math.sin(a) * cell * 0.22, cell * 0.17, cell * 0.08, a, 0, Math.PI * 2); g.fill();
+    }
+    g.beginPath(); g.arc(cx, cy, cell * 0.06, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.moveTo(i * cell, j * cell + cell * 0.12); g.lineTo(i * cell + cell * 0.12, j * cell); g.lineTo(i * cell + cell * 0.24, j * cell + cell * 0.12); g.lineTo(i * cell + cell * 0.12, j * cell + cell * 0.24); g.fill();
+  }
+  g.globalCompositeOperation = 'source-over';
+  return tex(c, { rep: [1, 2] });
+}
+
+// floor rangoli
+export function rangoli() {
+  const s = 512, c = canvas(s), g = c.getContext('2d');
+  const cx = s / 2, cols = ['#e2462f', '#f2b33d', '#2f8f6b', '#d43d8f', '#ffffff', '#f07a22'];
+  for (let r = 6; r >= 1; r--) {
+    const rad = (r / 6) * s * 0.48, petals = 8 + r * 2;
+    g.fillStyle = cols[r % cols.length];
+    g.beginPath();
+    for (let i = 0; i <= petals * 2; i++) {
+      const a = (i / (petals * 2)) * Math.PI * 2, rr = i % 2 ? rad : rad * 0.86;
+      i ? g.lineTo(cx + Math.cos(a) * rr, cx + Math.sin(a) * rr) : g.moveTo(cx + rr, cx);
+    }
+    g.fill();
+  }
+  g.fillStyle = '#fff';
+  for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; g.beginPath(); g.arc(cx + Math.cos(a) * s * 0.3, cx + Math.sin(a) * s * 0.3, 6, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = '#f2b33d'; g.beginPath(); g.arc(cx, cx, s * 0.06, 0, Math.PI * 2); g.fill();
+  return tex(c);
+}
