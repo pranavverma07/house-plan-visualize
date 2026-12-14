@@ -552,7 +552,7 @@ const inner = (c, t, dir) => c + dir * (t / 2) / S; // wall face pixel
   const eLen = (sFace - d - nFace) * S;
   place(F.counter(eLen), eFace - d / 2, nFace + (sFace - d - nFace) / 2, 'W', { solid: true });
   // fridge against the utility wall, door facing east, next to the south counter
-  const fy = sFace - d - m2px(0.4);
+  const fy = sFace - d - m2px(0.7); // 30 cm clear of the counter
   place(F.fridge(), wFace + m2px(0.37), fy, 'E', { solid: true });
   place(F.upperCabinets(0.76, { h: 0.5, y: 2.0 }), wFace + m2px(0.175), fy, 'E');
   const cStart = wFace;
