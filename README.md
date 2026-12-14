@@ -44,6 +44,6 @@ npm run build   # bundles src/ into index.html
 
 ## Assumptions
 
-Ceiling height 2.9 m (9′6″), door height 2.1 m and window sills at 0.9 m, since the plan doesn't give heights. Furniture sizes are indicative.
+Ceiling height 11 ft (3.35 m), door height 2.1 m and window sills at 0.9 m, since the plan doesn't give heights. Furniture sizes are indicative.
 
 The source floor plan is in [`docs/floor-plan.jpg`](docs/floor-plan.jpg).

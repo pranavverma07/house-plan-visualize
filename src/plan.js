@@ -3,7 +3,7 @@
 export const PX_PER_FT = 22.2;
 export const S = 0.3048 / PX_PER_FT; // metres per pixel
 export const OX = 561, OY = 553;     // pixel at the scene origin
-export const H = 2.9;                 // floor-to-ceiling height (m)
+export const H = 11 * 0.3048;         // floor-to-ceiling height: 11 ft (3.35 m)
 export const EXT = 0.23, INT = 0.115; // 9" exterior, 4.5" interior walls
 
 export const X = (p) => (p - OX) * S;

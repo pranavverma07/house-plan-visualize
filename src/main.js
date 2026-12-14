@@ -516,7 +516,7 @@ const inner = (c, t, dir) => c + dir * (t / 2) / S; // wall face pixel
   }
   place(F.diningChair(), 760 - m2px(1.1), 505, 'E');
   place(F.diningChair(), 760 + m2px(1.1), 505, 'W');
-  place(F.pendant(1.15, H), 760, 505);
+  place(F.pendant(H - 1.75, H), 760, 505);
   place(F.fridge(), 528, inner(773, INT, -1) - m2px(0.37), 'N', { solid: true });
   place(F.vanity({ w: 0.8 }), 530, inner(325, INT, 1) + m2px(0.23), 'S', { solid: true });
   place(F.plant({ h: 1.0, potR: 0.16, potH: 0.4, potM: M.potDark, n: 14, seed: 5 }), 850, 668, 'S');
@@ -636,9 +636,9 @@ for (const grp of [furniture, openingGroup]) grp.traverse((o) => { if (o.isMesh)
 }
 const roomLights = [];
 for (const r of ROOMS) {
-  const l = new THREE.PointLight(0xffd7a6, 0, Math.max(r.w, r.d) * 1.6 + 2, 1.6);
+  const l = new THREE.PointLight(0xffd7a6, 0, Math.max(r.w, r.d) * 1.6 + 2.5, 1.6);
   l.position.set(r.cx, H - 0.35, r.cz);
-  l.userData.base = r.wet ? 2.2 : r.outdoor ? 1.6 : 4.5 * Math.min(1.6, (r.w * r.d) / 12);
+  l.userData.base = 1.3 * (r.wet ? 2.2 : r.outdoor ? 1.6 : 4.5 * Math.min(1.6, (r.w * r.d) / 12));
   world.add(l);
   roomLights.push(l);
   const spots = r.w * r.d > 9 ? [[-0.28, -0.28], [0.28, -0.28], [-0.28, 0.28], [0.28, 0.28]] : [[0, 0]];
@@ -892,6 +892,7 @@ function walkUpdate(dt) {
 
 // ======================================================================= modes
 function setCut(v, save = true) {
+  if (v >= H - 0.01) v = H;
   state.cut = v;
   if (save && state.mode === 'overview') state.overviewCut = v;
   clipPlane.constant = v >= H - 0.001 ? H + 0.5 : v;

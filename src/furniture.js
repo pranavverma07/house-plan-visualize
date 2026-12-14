@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { rng } from './textures.js';
+import { H as CEIL } from './plan.js';
 
 let M = null;      // material library
 let CLIP = null;   // (mat) => clipped clone
@@ -172,8 +173,8 @@ export function tvUnit(w = 1.8, { slats = true, tvW = 1.23 } = {}) {
   const g = G(), d = 0.4;
   if (slats) {
     const pw = w + 0.6, n = Math.round(pw / 0.07);
-    B(g, pw, 2.75, 0.02, CLIP(M.walnutDark), 0, 0.08, -d / 2 + 0.01);
-    for (let i = 0; i < n; i++) B(g, 0.04, 2.75, 0.03, CLIP(M.walnut), -pw / 2 + 0.035 + i * (pw / n), 0.08, -d / 2 + 0.035);
+    B(g, pw, CEIL - 0.12, 0.02, CLIP(M.walnutDark), 0, 0.08, -d / 2 + 0.01);
+    for (let i = 0; i < n; i++) B(g, 0.04, CEIL - 0.12, 0.03, CLIP(M.walnut), -pw / 2 + 0.035 + i * (pw / n), 0.08, -d / 2 + 0.035);
   }
   B(g, w, 0.4, d - 0.05, M.walnut, 0, 0.2, 0.02, 0.012);
   const nd = 3, dw = w / nd;
@@ -227,7 +228,7 @@ export function diningTable(w = 1.8, d = 0.95) {
   return g;
 }
 
-export function pendant(drop = 1.2, H = 2.9) {
+export function pendant(drop = 1.2, H = CEIL) {
   const g = G();
   Cy(g, 0.06, 0.06, 0.02, CLIP(M.metalDark), 0, H - 0.02, 0);
   Cy(g, 0.004, 0.004, drop, CLIP(M.metalDark), 0, H - drop, 0, 6);
@@ -369,7 +370,7 @@ export function hob() {
   Cy(g, 0.1, 0.1, 0.13, M.steel, -0.2, 0.93, -0.1, 24);
   return g;
 }
-export function chimney(H = 2.9) {
+export function chimney(H = CEIL) {
   const g = G();
   const hood = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.42, 0.14, 4, 1), CLIP(M.steel));
   hood.rotation.y = Math.PI / 4; hood.scale.set(1.25, 1, 0.85); hood.position.set(0, 1.78, 0.03); g.add(hood);
@@ -414,7 +415,7 @@ export function vanity({ w = 0.6, mirror = true, wallM = true } = {}) {
   }
   return g;
 }
-export function shower(w, d, { H = 2.9 } = {}) {
+export function shower(w, d, { H = CEIL } = {}) {
   // local: back wall at z=-d/2 ; glass screen on the +z edge (partial)
   const g = G();
   const gl = B(g, w * 0.55, 1.95, 0.01, CLIP(M.glass), -w / 2 + w * 0.275, 0.02, d / 2);
@@ -487,10 +488,11 @@ export function balconyChair() {
 }
 
 // ---------------------------------------------------------------- ceiling
-export function ceilingFan(H = 2.9) {
+export function ceilingFan(H = CEIL) {
   const g = G();
-  Cy(g, 0.012, 0.012, 0.35, M.metalLight, 0, H - 0.35, 0, 8);
-  const rot = G(); rot.position.y = H - 0.42;
+  const rod = Math.max(0.35, H - 2.7); // downrod keeps the blades near 2.65 m
+  Cy(g, 0.012, 0.012, rod, M.metalLight, 0, H - rod, 0, 8);
+  const rot = G(); rot.position.y = H - rod - 0.07;
   Cy(rot, 0.1, 0.08, 0.09, M.metalLight, 0, 0, 0, 24);
   for (let i = 0; i < 3; i++) {
     const arm = G(); arm.rotation.y = (i / 3) * Math.PI * 2;
@@ -502,7 +504,7 @@ export function ceilingFan(H = 2.9) {
   fans.push(rot);
   return g;
 }
-export function downlight(H = 2.9) {
+export function downlight(H = CEIL) {
   const g = G();
   const d = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.01, 20), M.bulb);
   d.position.y = H - 0.004; d.userData.ns = true; g.add(d);
