@@ -512,13 +512,14 @@ const inner = (c, t, dir) => c + dir * (t / 2) / S; // wall face pixel
 {
   // table in the middle of the dining area, near the fridge
   const tx = 625, ty = 578;
-  place(F.diningTable(1.8, 0.95), tx, ty, 'S', { solid: true });
-  for (const dx of [-0.45, 0.45]) {
-    place(F.diningChair(), tx + m2px(dx), ty - m2px(0.62), 'S');
-    place(F.diningChair(), tx + m2px(dx), ty + m2px(0.62), 'N');
+  // long side runs north-south
+  place(F.diningTable(1.8, 0.95), tx, ty, 'E', { solid: true });
+  for (const dy of [-0.45, 0.45]) {
+    place(F.diningChair(), tx - m2px(0.62), ty + m2px(dy), 'E');
+    place(F.diningChair(), tx + m2px(0.62), ty + m2px(dy), 'W');
   }
-  place(F.diningChair(), tx - m2px(1.1), ty, 'E');
-  place(F.diningChair(), tx + m2px(1.1), ty, 'W');
+  place(F.diningChair(), tx, ty - m2px(1.1), 'S');
+  place(F.diningChair(), tx, ty + m2px(1.1), 'N');
   place(F.pendant(H - 1.75, H), tx, ty);
   // deewan against the bedroom 1 wall
   place(F.deewan(1.9, 0.85), 762, inner(405, EXT, 1) + m2px(0.44), 'S', { solid: true });
