@@ -3,6 +3,8 @@
 An interactive 3D model of a 3BHK apartment, built from its 2D floor plan with [Three.js](https://threejs.org/).
 Everything ships as one self-contained `index.html` that opens in any browser and works offline.
 
+**Live demo:** https://pranavverma07.github.io/house-plan-visualize/
+
 ![3D overview](docs/overview.png)
 
 ## Views
