@@ -551,16 +551,17 @@ const inner = (c, t, dir) => c + dir * (t / 2) / S; // wall face pixel
   const d = m2px(0.6);
   const eLen = (sFace - d - nFace) * S;
   place(F.counter(eLen), eFace - d / 2, nFace + (sFace - d - nFace) / 2, 'W', { solid: true });
-  // fridge at the west end of the south wall, front facing north towards the balcony
-  place(F.fridge(), wFace + m2px(0.39), sFace - m2px(0.37), 'N', { solid: true });
-  const cStart = wFace + m2px(0.8);
+  // fridge against the utility wall, door facing east, next to the south counter
+  const fy = sFace - d - m2px(0.4);
+  place(F.fridge(), wFace + m2px(0.37), fy, 'E', { solid: true });
+  place(F.upperCabinets(0.76, { h: 0.5, y: 2.0 }), wFace + m2px(0.175), fy, 'E');
+  const cStart = wFace;
   const sLen = (eFace - cStart) * S;
   place(F.counter(sLen), cStart + (eFace - cStart) / 2, sFace - d / 2, 'N', { solid: true });
   place(F.sink(), 845, sFace - d / 2, 'N');
   place(F.hob(), eFace - d / 2, 745, 'W');
   place(F.chimney(H), eFace - m2px(0.25), 745, 'W');
   place(F.upperCabinets(sLen - 0.05), cStart + (eFace - cStart) / 2, sFace - m2px(0.175), 'N');
-  place(F.upperCabinets(0.76, { h: 0.5, y: 2.0 }), wFace + m2px(0.39), sFace - m2px(0.175), 'N');
   const upLen = (sFace - 862) * S - 0.6;
   place(F.upperCabinets(upLen), eFace - m2px(0.175), 862 + m2px(upLen / 2), 'W');
   place(F.upperCabinets((745 - nFace) * S - 0.45), eFace - m2px(0.175), nFace + (745 - nFace - m2px(0.45)) / 2, 'W');
